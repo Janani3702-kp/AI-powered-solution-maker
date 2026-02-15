@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="DevLearn AI - AI-powered platform to help you learn faster, work smarter, and become more productive with technology">
+    <meta name="keywords" content="AI learning, code explainer, programming tutor, developer tools, productivity">
+    <meta name="author" content="DevLearn AI">
+    <title>DevLearn AI - Learn Smarter with AI</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="logo">
+                <span class="logo-icon">🚀</span>
+                <h1>DevLearn AI</h1>
+            </div>
+            <p class="tagline">Learn faster. Build smarter. Powered by AI.</p>
+            <p class="subtitle">Your AI-powered companion for mastering technology and boosting productivity</p>
+        </div>
+        <div class="hero-gradient"></div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="code-explainer">
+                <span class="tab-icon">💻</span>
+                Code Explainer
+            </button>
+            <button class="tab-btn" data-tab="concept-simplifier">
+                <span class="tab-icon">🧠</span>
+                Concept Simplifier
+            </button>
+            <button class="tab-btn" data-tab="ai-tutor">
+                <span class="tab-icon">💬</span>
+                AI Tutor
+            </button>
+            <button class="tab-btn" data-tab="doc-generator">
+                <span class="tab-icon">📚</span>
+                Doc Generator
+            </button>
+            <button class="tab-btn" data-tab="debug-helper">
+                <span class="tab-icon">🐛</span>
+                Debug Helper
+            </button>
+            <button class="tab-btn" data-tab="learning-path">
+                <span class="tab-icon">🗺️</span>
+                Learning Path
+            </button>
+            <button class="tab-btn" data-tab="quiz-maker">
+                <span class="tab-icon">📝</span>
+                Quiz Maker
+            </button>
+            <button class="tab-btn" data-tab="codebase-analyzer">
+                <span class="tab-icon">🔍</span>
+                Codebase Analyzer
+            </button>
+            <button class="tab-btn" data-tab="progress-tracker">
+                <span class="tab-icon">📊</span>
+                Progress Tracker
+            </button>
+        </nav>
+
+        <!-- Tab Content -->
+        <div class="tab-content-container">
+            
+            <!-- Code Explainer -->
+            <div class="tab-content active" id="code-explainer">
+                <div class="card">
+                    <h2>💻 Code Explainer</h2>
+                    <p class="card-description">Paste your code and get detailed explanations with line-by-line breakdowns</p>
+                    
+                    <div class="form-group">
+                        <label for="code-input">Your Code</label>
+                        <textarea id="code-input" placeholder="Paste your code here..." rows="10"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="code-language">Programming Language</label>
+                        <select id="code-language">
+                            <option value="auto-detect">Auto-detect</option>
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                            <option value="csharp">C#</option>
+                            <option value="go">Go</option>
+                            <option value="rust">Rust</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="explainCode()">
+                        <span class="btn-icon">✨</span>
+                        Explain Code
+                    </button>
+                    
+                    <div id="code-result" class="result-box" style="display: none;">
+                        <h3>Explanation</h3>
+                        <div id="code-explanation" class="explanation-content"></div>
+                    </div>
+                    
+                    <div id="code-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Analyzing your code...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concept Simplifier -->
+            <div class="tab-content" id="concept-simplifier">
+                <div class="card">
+                    <h2>🧠 Concept Simplifier</h2>
+                    <p class="card-description">Break down complex technical concepts into simple, understandable explanations</p>
+                    
+                    <div class="form-group">
+                        <label for="concept-input">Concept to Learn</label>
+                        <input type="text" id="concept-input" placeholder="e.g., Machine Learning, REST APIs, Recursion...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="difficulty-level">Difficulty Level</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="beginner" checked>
+                                <span>Beginner</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="intermediate">
+                                <span>Intermediate</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="difficulty" value="advanced">
+                                <span>Advanced</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="simplifyConcept()">
+                        <span class="btn-icon">🎯</span>
+                        Simplify Concept
+                    </button>
+                    
+                    <div id="concept-result" class="result-box" style="display: none;">
+                        <h3>Simplified Explanation</h3>
+                        <div id="concept-explanation" class="explanation-content"></div>
+                    </div>
+                    
+                    <div id="concept-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Simplifying concept...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Tutor -->
+            <div class="tab-content" id="ai-tutor">
+                <div class="card">
+                    <h2>💬 AI Tutor</h2>
+                    <p class="card-description">Chat with your personal AI tutor about any technical topic</p>
+                    
+                    <div id="chat-container" class="chat-container">
+                        <div id="chat-messages" class="chat-messages">
+                            <div class="chat-message bot-message">
+                                <div class="message-avatar">🤖</div>
+                                <div class="message-content">
+                                    <p>Hello! I'm your AI tutor. Ask me anything about technology, programming, or learning! 🚀</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" placeholder="Ask me anything..." onkeypress="handleChatKeyPress(event)">
+                        <button class="btn-primary" onclick="sendChatMessage()">
+                            <span class="btn-icon">📤</span>
+                            Send
+                        </button>
+                    </div>
+                    
+                    <div id="chat-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Thinking...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documentation Generator -->
+            <div class="tab-content" id="doc-generator">
+                <div class="card">
+                    <h2>📚 Documentation Generator</h2>
+                    <p class="card-description">Generate professional documentation for your code automatically</p>
+                    
+                    <div class="form-group">
+                        <label for="doc-code-input">Your Code</label>
+                        <textarea id="doc-code-input" placeholder="Paste your function or class here..." rows="10"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doc-language">Programming Language</label>
+                        <select id="doc-language">
+                            <option value="auto-detect">Auto-detect</option>
+                            <option value="python">Python</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="java">Java</option>
+                            <option value="cpp">C++</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="generateDocs()">
+                        <span class="btn-icon">📄</span>
+                        Generate Documentation
+                    </button>
+                    
+                    <div id="doc-result" class="result-box" style="display: none;">
+                        <h3>Generated Documentation</h3>
+                        <div id="doc-content" class="explanation-content"></div>
+                    </div>
+                    
+                    <div id="doc-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Generating documentation...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Debug Helper -->
+            <div class="tab-content" id="debug-helper">
+                <div class="card">
+                    <h2>🐛 Debug Helper</h2>
+                    <p class="card-description">Get help fixing bugs and understanding error messages</p>
+                    
+                    <div class="form-group">
+                        <label for="error-input">Error Message or Issue</label>
+                        <textarea id="error-input" placeholder="Paste your error message or describe the bug..." rows="4"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="debug-code-input">Related Code (Optional)</label>
+                        <textarea id="debug-code-input" placeholder="Paste the code causing the issue..." rows="6"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="debug-description">Additional Context (Optional)</label>
+                        <textarea id="debug-description" placeholder="What were you trying to do? What did you expect?" rows="3"></textarea>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="getDebugHelp()">
+                        <span class="btn-icon">🔍</span>
+                        Get Debug Help
+                    </button>
+                    
+                    <div id="debug-result" class="result-box" style="display: none;">
+                        <h3>Debug Assistance</h3>
+                        <div id="debug-help" class="explanation-content"></div>
+                    </div>
+                    
+                    <div id="debug-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Analyzing the issue...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Path -->
+            <div class="tab-content" id="learning-path">
+                <div class="card">
+                    <h2>🗺️ Learning Path Generator</h2>
+                    <p class="card-description">Get a personalized roadmap to master any technology</p>
+                    
+                    <div class="form-group">
+                        <label for="topic-input">What do you want to learn?</label>
+                        <input type="text" id="topic-input" placeholder="e.g., Full Stack Development, Machine Learning...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="current-level">Your Current Level</label>
+                        <select id="current-level">
+                            <option value="beginner">Complete Beginner</option>
+                            <option value="some-basics">Know Some Basics</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="goal-input">Your Goal (Optional)</label>
+                        <input type="text" id="goal-input" placeholder="e.g., Build a web app, Get a job, Personal project...">
+                    </div>
+                    
+                    <button class="btn-primary" onclick="generateLearningPath()">
+                        <span class="btn-icon">🎯</span>
+                        Generate Learning Path
+                    </button>
+                    
+                    <div id="path-result" class="result-box" style="display: none;">
+                        <h3>Your Learning Roadmap</h3>
+                        <div id="path-content" class="explanation-content"></div>
+                    </div>
+                    
+                    <div id="path-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Creating your personalized roadmap...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Maker -->
+            <div class="tab-content" id="quiz-maker">
+                <div class="card">
+                    <h2>📝 Quiz Generator</h2>
+                    <p class="card-description">Generate practice quizzes on any topic to test your knowledge</p>
+                    
+                    <div class="form-group">
+                        <label for="quiz-topic">Quiz Topic</label>
+                        <input type="text" id="quiz-topic" placeholder="e.g., JavaScript Arrays, SQL Joins, Python OOP...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quiz-difficulty">Difficulty</label>
+                        <select id="quiz-difficulty">
+                            <option value="easy">Easy</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="hard">Hard</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="num-questions">Number of Questions</label>
+                        <select id="num-questions">
+                            <option value="3">3 Questions</option>
+                            <option value="5" selected>5 Questions</option>
+                            <option value="10">10 Questions</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="generateQuiz()">
+                        <span class="btn-icon">✏️</span>
+                        Generate Quiz
+                    </button>
+                    
+                    <div id="quiz-result" class="result-box" style="display: none;">
+                        <h3>Your Quiz</h3>
+                        <div id="quiz-content" class="explanation-content"></div>
+                    </div>
+                    
+                    <div id="quiz-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Generating quiz questions...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Codebase Analyzer -->
+            <div class="tab-content" id="codebase-analyzer">
+                <div class="card">
+                    <h2>🔍 Codebase Structure Analyzer</h2>
+                    <p class="card-description">Understand complex codebases quickly with AI-powered structure analysis</p>
+                    
+                    <div class="form-group">
+                        <label for="codebase-structure">Paste File/Folder Structure</label>
+                        <textarea id="codebase-structure" placeholder="Paste your project structure here (e.g., from 'tree' command or file explorer)..." rows="8"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="file-list">Key Files (Optional - one per line)</label>
+                        <textarea id="file-list" placeholder="src/index.js&#10;src/components/App.jsx&#10;package.json" rows="5"></textarea>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="analyzeCodebase()">
+                        <span class="btn-icon">🔬</span>
+                        Analyze Codebase
+                    </button>
+                    
+                    <div id="codebase-result" class="result-box" style="display: none;">
+                        <h3>Codebase Analysis</h3>
+                        <div id="codebase-analysis" class="explanation-content"></div>
+                    </div>
+                    
+                    <div id="codebase-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Analyzing codebase structure...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tracker -->
+            <div class="tab-content" id="progress-tracker">
+                <div class="card">
+                    <h2>📊 Learning Progress Tracker</h2>
+                    <p class="card-description">Track your learning journey and get personalized feedback</p>
+                    
+                    <div class="form-group">
+                        <label for="current-activity">What are you learning right now?</label>
+                        <input type="text" id="current-activity" placeholder="e.g., Building a React app, Learning Python basics...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="activity-topic">Main Topic/Technology</label>
+                        <input type="text" id="activity-topic" placeholder="e.g., React, Python, Web Development...">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="learning-history">Recent Learning Activities (one per line)</label>
+                        <textarea id="learning-history" placeholder="Completed React tutorial&#10;Built a todo app&#10;Learned about hooks&#10;Practiced state management" rows="6"></textarea>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="trackProgress()">
+                        <span class="btn-icon">📈</span>
+                        Get Progress Feedback
+                    </button>
+                    
+                    <div id="progress-result" class="result-box" style="display: none;">
+                        <h3>Your Progress Report</h3>
+                        <div id="progress-feedback" class="explanation-content"></div>
+                    </div>
+                    
+                    <div id="progress-loading" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Analyzing your progress...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Built with ❤️ using AI • DevLearn AI © 2026</p>
+        <p class="footer-note">Powered by Google Gemini AI</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
